@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Geospatial / data outputs
+*.tif
+*.tiff
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.nc
+*.zip
+*.tar.gz
+
+# Editor & AI agent tooling
+.vscode/
+.idea/
+.opencode/
+.cursor/
+AGENTS.md
+CLAUDE.md
+graphify-out/
+
+*.terrain
+*.terrain.gz

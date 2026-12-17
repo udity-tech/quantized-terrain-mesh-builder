@@ -1,0 +1,10 @@
+name: quantized-mesh-builder
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.12
+  - numpy
+  - scipy
+  - rasterio
+  - pyproj
+  - numba

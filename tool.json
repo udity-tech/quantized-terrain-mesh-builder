@@ -1,0 +1,29 @@
+{
+  "name": "build_terrain",
+  "version": "0.1.0",
+  "description": "Cesium quantized-mesh-1.0 terrain builder: consumes the raw city DEM raster (any projected CRS, simple nodata sentinel, the same raw DEM the conditioning tools ingest; NOT the conditioned product) and emits a CesiumJS-consumable terrain pyramid under the tileset dir: gzipped <z>/<x>/<y>.terrain tiles in a global-geodetic TMS quadtree (EPSG:4326, 2 root tiles, y from south) plus layer.json with merged availability rectangles. Tiles are regular 65x65-vertex grids (8192 CCW triangles, tile_size param); heights quantized to [0, 32767] and delta+zig-zag encoded, indices high-water-mark encoded, west/south/east/north edge index lists for client-side skirts; optional octvertexnormals extension (id 1, DEM-gradient normals rotated ENU->ECEF, oct-encoded matching CesiumJS octDecodeInRange). The DEM is warped once per tile-row strip at each level's vertex spacing (GDAL reproject, strips aligned to the global vertex grid so adjacent tiles share edge vertices exactly); maxzoom is auto-derived from the native DEM resolution or forced via maxzoom. min_coverage drops tiles below that valid-data fraction so parent terrain shows through outside the city; with parent_url set (e.g. Cesium World Terrain), CesiumTerrainProvider layers fill those tiles from the parent and the city merges into the WGS84 globe at the border (skirts hide the seam); without parent_url the pyramid is forced continuous (min_coverage=0). height_offset shifts orthometric DEM heights into the ellipsoidal frame (geoid undulation, ~44 m for Dresden). Nodata holes are filled from one globally filled base surface so filled heights are consistent across strip boundaries. numba njit kernels for zig-zag/HWM/oct encoding.",
+  "worker_kind": "gis",
+  "entry": "build_terrain.py",
+
+  "inputs": {
+    "dem": "raster"
+  },
+  "outputs": {
+    "terrain": "dir"
+  },
+
+  "params": {
+    "tile_size": { "type": "integer", "default": 65, "description": "vertices per tile side, odd >= 3; 65 gives 64x64 quads (8192 triangles)" },
+    "maxzoom": { "type": "integer", "description": "finest quadtree level; default auto-derived from the native DEM resolution at the DEM center latitude" },
+    "resampling": { "type": "string", "default": "average", "description": "GDAL resampling for the pyramid base decimation (average suits downsampling); fine tile levels always sample the full-resolution DEM" },
+    "height_offset": { "type": "number", "default": 0.0, "description": "additive height shift before encoding; converts orthometric DEM heights to the ellipsoidal frame the globe consumes" },
+    "nodata": { "type": "number", "description": "DEM nodata sentinel; default reads the raster's nodata, falling back to -9999" },
+    "min_coverage": { "type": "number", "default": 0.05, "description": "tiles with valid-data coverage below this fraction are omitted (parent terrain shows through); forced to 0 without parent_url" },
+    "parent_url": { "type": "string", "default": "", "description": "layer.json parentUrl; CesiumJS fills omitted tiles from this parent terrain layer" },
+    "octvertexnormals": { "type": "boolean", "default": true, "description": "emit the oct-encoded per-vertex normals extension (id 1) and declare it in layer.json" },
+    "name": { "type": "string", "default": "Terrain" },
+    "description": { "type": "string", "default": "" },
+    "attribution": { "type": "string", "default": "" },
+    "version": { "type": "string", "default": "1.0.0" }
+  }
+}

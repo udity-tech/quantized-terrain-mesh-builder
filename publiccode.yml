@@ -1,0 +1,60 @@
+publiccodeYmlVersion: '0.3'
+name: Quantized-Mesh Terrain Builder
+url: 'https://github.com/udity-tech/quantized-mesh-builder'
+softwareVersion: '1.0.0'
+releaseDate: '2026-12-17'
+platforms:
+  - linux
+  - windows
+categories:
+  - geographic-information-systems
+developmentStatus: stable
+softwareType: standalone/backend
+intendedAudience:
+  countries:
+    - de
+  scope:
+    - local-authorities
+    - environment
+    - research
+description:
+  en:
+    shortDescription: >-
+      Standalone Python generator for Cesium quantized-mesh-1.0 terrain
+      tilesets from GeoTIFF DEMs.
+    longDescription: >-
+      Converts projected municipal Digital Elevation Models (GeoTIFF) into
+      CesiumJS and VC Map compatible quantized-mesh-1.0 terrain pyramids
+      (layer.json and gzip-compressed .terrain.gz tiles) with vertex normals
+      and accurate horizon occlusion points.
+    features:
+      - Direct GeoTIFF DEM to Cesium quantized-mesh-1.0 pyramid conversion
+      - Accurate Cesium horizon occlusion point calculation
+      - Pre-compressed .terrain.gz output for nginx gzip_static serving
+      - Compatible with CesiumJS and VC Map 3D clients
+  de:
+    shortDescription: >-
+      Eigenstaendiger Python-Generator fuer Cesium-Quantized-Mesh-1.0-Gelaendemodelle
+      aus GeoTIFF-DGM.
+    longDescription: >-
+      Konvertiert projizierte kommunale Digitale Gelaendemodelle (GeoTIFF) in
+      CesiumJS- und VC-Map-kompatible Quantized-Mesh-1.0-Kachelpyramiden
+      (layer.json und gzip-komprimierte .terrain.gz-Kacheln) mit
+      Vertex-Normalen und korrekten Horizon-Occlusion-Punkten.
+    features:
+      - Direkte Konvertierung von GeoTIFF-DGM zu Cesium quantized-mesh-1.0
+      - Korrekte Horizon-Occlusion-Berechnung fuer CesiumJS
+      - Vorkomprimierte .terrain.gz-Kacheln fuer nginx gzip_static
+      - Kompatibel mit CesiumJS und VC Map 3D-Clients
+legal:
+  license: Apache-2.0
+  mainCopyrightOwner: Lars Backhaus (MPSC Dresden / TU Dresden)
+  repoOwner: udity-tech
+maintenance:
+  type: internal
+  contacts:
+    - name: Lars Backhaus
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en
