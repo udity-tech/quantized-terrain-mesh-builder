@@ -1,6 +1,6 @@
 publiccodeYmlVersion: '0.3'
 name: Quantized-Mesh Terrain Builder
-url: 'https://github.com/udity-tech/quantized-mesh-builder'
+url: 'https://github.com/udity-tech/quantized-terrain-mesh-builder'
 softwareVersion: '1.0.0'
 releaseDate: '2026-12-17'
 platforms:

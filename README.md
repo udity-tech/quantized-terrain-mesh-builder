@@ -18,7 +18,7 @@ Released under the **Apache License 2.0**.
 
 ```bash
 conda env create -f environment.yml
-conda activate quantized-mesh-builder
+conda activate quantized-terrain-mesh-builder
 ```
 
 ## Usage

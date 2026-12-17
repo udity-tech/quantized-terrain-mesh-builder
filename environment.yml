@@ -1,4 +1,4 @@
-name: quantized-mesh-builder
+name: quantized-terrain-mesh-builder
 channels:
   - conda-forge
 dependencies:
